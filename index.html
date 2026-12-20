@@ -229,6 +229,8 @@ header{position:sticky;top:0;z-index:20;background:#0A0B0Df2;border-bottom:1px s
 .person .title{font:600 13px Montserrat,sans-serif;color:var(--muted);margin:4px 0 12px}
 .person p{margin:0 0 14px;color:var(--soft);font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
+.partners-h{font:600 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:56px 0 0;padding-top:24px;border-top:1px solid var(--hair)}
+.partners-h+.people{margin-top:24px}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:4px;font:600 13px Montserrat,sans-serif;text-decoration:none;border:1px solid #ffffff38;color:var(--ink)}
 .chip:hover{border-color:#fff}
 .chip.wa{background:#fff;border-color:#fff;color:#0A0B0D}
@@ -239,6 +241,8 @@ header{position:sticky;top:0;z-index:20;background:#0A0B0Df2;border-bottom:1px s
     <p class="kicker" data-k="e-k">Equipo</p>
     <h2 data-k="e-t">Quiénes hacen Urban Achievers.</h2>
     <div class="people" id="people"></div>
+    <p class="partners-h" data-k="e-p">Socios estratégicos</p>
+    <div class="people" id="partners"></div>
   </div>
 </section>
 
@@ -318,7 +322,7 @@ const T = {
     'p-k':'Slate 2026 · 2027','p-t':'Cinco películas desde Paraguay, abiertas a coproducción.',
     'p-note':'Afiches de Ali, Ultramar y Best Seller con imágenes conceptuales generadas con asistencia de IA.',
     't-k':'Trayectoria','t-t':'Una década llevando cine paraguayo al mundo.',
-    'e-k':'Equipo','e-t':'Quiénes hacen Urban Achievers.',
+    'e-k':'Equipo','e-t':'Quiénes hacen Urban Achievers.','e-p':'Socios estratégicos',
     's-k':'Nuestra historia','s-t':'El nombre viene de El Gran Lebowski.',
     's-p1':'En la película de los hermanos Coen, los “Little Lebowski Urban Achievers” son chicos de promesa sin los medios para estudiar, y el programa es, en gran medida, una fachada. Nosotros no.',
     's-p2':'Urban Achievers nació de una conversación entre un padre y un hijo para quienes esa película es un lenguaje compartido, y el cine, una obsesión de toda la vida. Desarrollamos historias, producimos películas y nos quedamos en la sala desde el primer borrador hasta el corte final.',
@@ -336,7 +340,7 @@ const T = {
     'p-k':'Slate 2026 · 2027','p-t':'Five films from Paraguay, open to coproduction.',
     'p-note':'Posters for Ali, Ultramar and Best Seller use concept images created with AI assistance.',
     't-k':'Track record','t-t':'A decade of taking Paraguayan cinema to the world.',
-    'e-k':'Team','e-t':'The people behind Urban Achievers.',
+    'e-k':'Team','e-t':'The people behind Urban Achievers.','e-p':'Strategic partners',
     's-k':'Our story','s-t':'The name comes from The Big Lebowski.',
     's-p1':'In the Coen Brothers’ film, the “Little Lebowski Urban Achievers” are kids of promise without the means for an education, and the program is largely a front. We are not.',
     's-p2':'Urban Achievers was born from a conversation between a father and a son for whom that film is a shared language, and cinema a lifelong obsession. We develop stories, produce films and stay in the room from first draft to final cut.',
@@ -354,7 +358,7 @@ const T = {
     'p-k':'Slate 2026 · 2027','p-t':'Cinco filmes do Paraguai, abertos à coprodução.',
     'p-note':'Cartazes de Ali, Ultramar e Best Seller com imagens conceituais criadas com assistência de IA.',
     't-k':'Trajetória','t-t':'Uma década levando o cinema paraguaio ao mundo.',
-    'e-k':'Equipe','e-t':'Quem faz a Urban Achievers.',
+    'e-k':'Equipe','e-t':'Quem faz a Urban Achievers.','e-p':'Parceiros estratégicos',
     's-k':'Nossa história','s-t':'O nome vem de O Grande Lebowski.',
     's-p1':'No filme dos irmãos Coen, os “Little Lebowski Urban Achievers” são jovens promissores sem meios para estudar, e o programa é, em grande parte, uma fachada. Nós não.',
     's-p2':'A Urban Achievers nasceu de uma conversa entre pai e filho para quem esse filme é uma linguagem em comum, e o cinema, uma obsessão de toda a vida. Desenvolvemos histórias, produzimos filmes e ficamos na sala do primeiro tratamento ao corte final.',
@@ -487,7 +491,7 @@ const SHORTS = [
 
 const PEOPLE = [
   {img:'rene', n:'René Ruiz Díaz',
-   ti:{es:'Presidente y productor principal',en:'President and lead producer',pt:'Presidente e produtor principal'},
+   ti:{es:'Presidente y productor',en:'President and producer',pt:'Presidente e produtor'},
    bio:{es:'Fundador y Presidente de Urban Achievers S.A. Productor con una década dedicada a desarrollar, financiar y vender cine de género paraguayo en el mercado internacional. Presidente de la Academia de las Artes y Ciencias Cinematográficas del Paraguay (2026-2028).',
         en:'Founder and President of Urban Achievers S.A. A producer with a decade spent developing, financing and selling Paraguayan genre cinema internationally. President of the Academia de las Artes y Ciencias Cinematográficas del Paraguay, the Paraguayan film academy (2026-2028).',
         pt:'Fundador e Presidente da Urban Achievers S.A. Produtor com uma década dedicada a desenvolver, financiar e vender cinema de gênero paraguaio no mercado internacional. Presidente da Academia de las Artes y Ciencias Cinematográficas del Paraguay, a academia de cinema paraguaia (2026-2028).'},
@@ -497,7 +501,16 @@ const PEOPLE = [
    bio:{es:'Productor y director, formado en cinematografía en la Universidad de California, Los Ángeles. Lidera la producción creativa de Urban Achievers y desarrolla sus propios proyectos como guionista, productor y director, entre ellos El Rey Vikingo de Paraguay. Además lidera Urban Shorts, la unidad de contenido corto de la productora.',
         en:'Producer and director, trained in cinematography at the University of California, Los Angeles. Leads creative production at Urban Achievers and develops his own projects as writer, producer and director, including El Rey Vikingo de Paraguay. He also heads Urban Shorts, the company’s short-form content unit.',
         pt:'Produtor e diretor, formado em cinematografia na Universidade da Califórnia, Los Angeles. Lidera a produção criativa da Urban Achievers e desenvolve seus próprios projetos como roteirista, produtor e diretor, entre eles El Rey Vikingo de Paraguay. Também lidera a Urban Shorts, a unidade de conteúdo curto da produtora.'},
-   wa:'595991845000', ig:'iamparaguaio'},
+   wa:'595991845000', ig:'iamparaguaio'}
+];
+
+
+const PARTNERS = [
+  {img:'fernando', n:'Fernando Castets',
+   ti:{es:'Guionista y productor',en:'Screenwriter and producer',pt:'Roteirista e produtor'},
+   bio:{es:'Guionista argentino, coautor con Juan José Campanella de El hijo de la novia (nominada al Óscar a Mejor Película Extranjera), El mismo amor, la misma lluvia y Luna de Avellaneda, y de la serie Culpables. Premio Konex de Platino 2011 como guionista argentino de la década. Mentor de desarrollo de proyectos en cursos de Ibermedia y en el Sundance Lab.',
+        en:'Argentine screenwriter, co-writer with Juan José Campanella of The Son of the Bride (Academy Award nominee for Best Foreign Language Film), The Same Love, the Same Rain and Moon of Avellaneda, and of the series Culpables. Platinum Konex Award 2011 as Argentina’s screenwriter of the decade. Project-development mentor in Ibermedia courses and at the Sundance Lab.',
+        pt:'Roteirista argentino, coautor com Juan José Campanella de O Filho da Noiva (indicado ao Oscar de Melhor Filme Estrangeiro), O Mesmo Amor, a Mesma Chuva e A Lua de Avellaneda, e da série Culpables. Prêmio Konex de Platina 2011 como roteirista argentino da década. Mentor de desenvolvimento de projetos em cursos do Ibermedia e no Sundance Lab.'}},
   {img:'hugo', n:'Hugo Cardozo',
    ti:{es:'Director, guionista, compositor y productor musical',en:'Director, writer, composer and music producer',pt:'Diretor, roteirista, compositor e produtor musical'},
    bio:{es:'Director de Morgue, No Entres, The Red Book Ritual: Gates of Hell y Maldecidos, y autor de la idea original de Ali, Una Venganza, que también dirigirá. Una de las voces centrales del cine de género paraguayo.',
@@ -526,7 +539,7 @@ const PY = [
      pt:'Selva, rios, o Chaco, cidades coloniais e paisagens urbanas, em um só país.'}}
 ];
 
-const SLATE_V = '20261220a';  // change on every slate update so browsers fetch the new PDF
+const SLATE_V = '20261220b';  // change on every slate update so browsers fetch the new PDF
 const $ = id => document.getElementById(id);
 const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v)) ? v[l] : v;
 const waNum = n => '+' + n.slice(0,3) + ' ' + n.slice(3,6) + ' ' + n.slice(6);
@@ -582,6 +595,14 @@ function render(l){
       <p class="title">${p.ti[l]}</p>
       <p>${p.bio[l]}</p>
       ${p.wa ? `<div class="links"><a class="chip wa" href="https://wa.me/${p.wa}" target="_blank" rel="noopener">${WA}WhatsApp</a><a class="chip" href="https://www.instagram.com/${p.ig}/" target="_blank" rel="noopener">@${p.ig}</a></div>` : ''}
+    </article>`).join('');
+
+  $('partners').innerHTML = PARTNERS.map(p => `
+    <article class="person">
+      <img src="img/${p.img}.jpg" alt="${p.n}" width="120" height="144">
+      <h3>${p.n}</h3>
+      <p class="title">${p.ti[l]}</p>
+      <p>${p.bio[l]}</p>
     </article>`).join('');
 
   $('pyfacts').innerHTML = PY.map(f => `<div class="fact"><p class="big">${pick(f.big, l)}</p><p>${f.x[l]}</p></div>`).join('');
