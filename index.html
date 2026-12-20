@@ -509,6 +509,7 @@ const PY = [
      pt:'Selva, rios, cidades coloniais e paisagens urbanas, na fronteira com o Brasil e a Argentina.'}}
 ];
 
+const SLATE_V = '20261219c';  // change on every slate update so browsers fetch the new PDF
 const $ = id => document.getElementById(id);
 const pick = (v, l) => (v && typeof v === 'object' && !Array.isArray(v)) ? v[l] : v;
 const waNum = n => '+' + n.slice(0,3) + ' ' + n.slice(3,6) + ' ' + n.slice(6);
@@ -576,7 +577,7 @@ function render(l){
       <div class="links"><a class="chip wa" href="https://wa.me/${p.wa}" target="_blank" rel="noopener">${WA}WhatsApp</a><a class="chip" href="https://www.instagram.com/${p.ig}/" target="_blank" rel="noopener">@${p.ig}</a></div>
     </div>`).join('');
 
-  $('slatelink').href = {es:'slate.pdf', en:'slate-en.pdf', pt:'slate-pt.pdf'}[l];
+  $('slatelink').href = {es:'slate.pdf', en:'slate-en.pdf', pt:'slate-pt.pdf'}[l] + '?v=' + SLATE_V;
   try { localStorage.setItem('ua-lang', l); } catch (e) {}
 }
 
