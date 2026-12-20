@@ -171,7 +171,8 @@ nav a:hover{color:#fff}
 <style>
 .shorts{padding:72px 0;background:var(--band)}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px;align-items:start}
-.short img{width:100%;height:auto;display:block;margin-bottom:16px;border-radius:4px}
+.short .frame{aspect-ratio:4/3;background:#000;border-radius:4px;margin-bottom:16px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.short .frame img{width:100%;height:100%;object-fit:contain;display:block}
 .short h3{font-size:24px;font-weight:800;margin:0 0 4px}
 .short .meta{font:600 13px Montserrat,sans-serif;color:var(--muted);margin:0 0 12px}
 .short .log{font-size:17px;font-weight:500;line-height:1.5;margin:0 0 10px}
@@ -454,17 +455,17 @@ const SHORTS = [
        en:'A Gaviota Films production with Double Cinema and Cine TIA. Executive producer: René Ruiz Díaz.',
        pt:'Uma produção da Gaviota Films com Double Cinema e Cine TIA. Produtor executivo: René Ruiz Díaz.'},
    aw:null},
-  {img:'corto-lo-que-guardamos', w:1600, h:900, t:'Lo que guardamos', y:2026, by:'Giselle Gill', v:null, cast:null,
+  {img:'corto-lo-que-guardamos', w:800, h:1131, t:'Lo que guardamos', y:2026, by:'Giselle Gill', v:null, cast:'Malú Yegros, Tote Blanport',
    g:{es:'Drama',en:'Drama',pt:'Drama'},
    log:{es:'Tras la muerte de su padre, Mia regresa a la casa de su infancia para vaciarla y enfrentarse a su hermano mayor distanciado, en quien encuentra un reflejo inquietante del hombre que ambos perdieron.',
         en:'After her father’s death, Mia returns to her childhood home to empty it and faces her estranged older brother, an unsettling reflection of the man they both lost.',
         pt:'Após a morte do pai, Mia volta à casa da infância para esvaziá-la e enfrenta o irmão mais velho, distante, em quem encontra um reflexo inquietante do homem que ambos perderam.'},
-   cr:{es:'Escrito y dirigido por Giselle Gill. Producida por Fernando Cabral, Gaviota Films y René Ruiz Díaz.',
-       en:'Written and directed by Giselle Gill. Produced by Fernando Cabral, Gaviota Films and René Ruiz Díaz.',
-       pt:'Escrito e dirigido por Giselle Gill. Produzido por Fernando Cabral, Gaviota Films e René Ruiz Díaz.'},
-   aw:{es:'Mejor Cortometraje Nacional y Mejor Guion en el XVII Festival Audiovisual Internacional de la Sociedad Cultural (2026).',
-       en:'Best National Short Film and Best Screenplay at the XVII Festival Audiovisual Internacional de la Sociedad Cultural (2026).',
-       pt:'Melhor Curta-Metragem Nacional e Melhor Roteiro no XVII Festival Audiovisual Internacional de la Sociedad Cultural (2026).'}}
+   cr:{es:'Escrito y dirigido por Giselle Gill. Una producción de Gaviota Films. Producción: Fernando Cabral y Giselle Gill. Productor asociado: René Ruiz Díaz.',
+       en:'Written and directed by Giselle Gill. A Gaviota Films production. Producers: Fernando Cabral and Giselle Gill. Associate producer: René Ruiz Díaz.',
+       pt:'Escrito e dirigido por Giselle Gill. Uma produção da Gaviota Films. Produção: Fernando Cabral e Giselle Gill. Produtor associado: René Ruiz Díaz.'},
+   aw:{es:'Mejor Cortometraje Nacional y Mejor Guion en el XVII Festival Audiovisual Internacional de la Sociedad Cultural (2026). Selección oficial de ASU.FICC 2026, Competencia de Cortometrajes Paraguayos.',
+       en:'Best National Short Film and Best Screenplay at the XVII Festival Audiovisual Internacional de la Sociedad Cultural (2026). Official selection, ASU.FICC 2026, Paraguayan Short Film Competition.',
+       pt:'Melhor Curta-Metragem Nacional e Melhor Roteiro no XVII Festival Audiovisual Internacional de la Sociedad Cultural (2026). Seleção oficial do ASU.FICC 2026, Competição de Curtas-Metragens Paraguaios.'}}
 ];
 
 const PEOPLE = [
@@ -541,7 +542,7 @@ function render(l){
 
   $('shorts').innerHTML = SHORTS.map(f => `
     <article class="short">
-      <img src="img/${f.img}.jpg" alt="${f.t}" width="${f.w}" height="${f.h}" loading="lazy">
+      <div class="frame"><img src="img/${f.img}.jpg" alt="${f.t}" width="${f.w}" height="${f.h}" loading="lazy"></div>
       <h3>${f.t}</h3>
       <p class="meta">${f.g[l]} · ${f.y} · ${t.dir} ${f.by}</p>
       <p class="log">${f.log[l]}</p>
