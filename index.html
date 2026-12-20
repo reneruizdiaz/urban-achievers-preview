@@ -90,8 +90,8 @@ nav a:hover{color:#fff}
       <h1 data-k="h-t">Paraguay <span>al mundo.</span></h1>
       <p class="lead" data-k="h-lead">Desarrollamos, financiamos y vendemos cine paraguayo para el mundo, con foco en el género y en la coproducción con Brasil, el Cono Sur y España.</p>
       <div class="ctas">
-        <a class="btn b-blue" href="https://drive.google.com/drive/folders/1o92MQG1BVjvP9nvXvJq4MS-CRxLLOP9l" target="_blank" rel="noopener" data-k="h-slate">Ver el slate 2026-2027 (PDF)</a>
-        <a class="btn b-line" href="#proyectos" data-k="h-proj">Nuestros proyectos</a>
+        <a class="btn b-blue" href="#proyectos" data-k="h-proj">Nuestros proyectos</a>
+        <a class="btn b-line" href="#contacto" data-k="h-con">Contacto</a>
       </div>
     </div>
     <figure>
@@ -258,6 +258,9 @@ nav a:hover{color:#fff}
 .ccard h3{font-size:20px;font-weight:800;margin:0}
 .ccard .title{font:600 13px Montserrat,sans-serif;color:var(--muted);margin:4px 0 14px}
 .ccard .num{font:600 18px Montserrat,sans-serif;margin:0 0 14px}
+.slatebox{margin-top:24px;border:1px solid var(--hair);border-radius:6px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.slatebox h3{font-size:18px;font-weight:800;margin:0 0 4px}
+.slatebox p{margin:0;color:var(--soft);font-size:15px}
 .social{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .social span{font:600 13px Montserrat,sans-serif;color:var(--muted);margin-right:6px}
 @media(max-width:700px){.cgrid{grid-template-columns:1fr}}
@@ -267,11 +270,14 @@ nav a:hover{color:#fff}
     <p class="kicker" data-k="c-k">Contacto</p>
     <h2 data-k="c-t">Hablemos de coproducción, ventas y festivales.</h2>
     <div class="cgrid" id="contacts"></div>
+    <div class="slatebox">
+      <div><h3 data-k="c-sl-t">Slate 2026-2027</h3><p data-k="c-sl-d">Las cinco películas en una página, para guardar o reenviar.</p></div>
+      <a class="btn b-blue" id="slatelink" href="slate.pdf" target="_blank" rel="noopener" data-k="c-sl-b">Descargar el slate (PDF)</a>
+    </div>
     <div class="social">
       <span data-k="c-ig">En Instagram:</span>
       <a class="chip" href="https://www.instagram.com/urbanachieversfilms/" target="_blank" rel="noopener">@urbanachieversfilms</a>
       <a class="chip" href="https://www.instagram.com/maldecidoslapelicula/" target="_blank" rel="noopener">@maldecidoslapelicula</a>
-      <a class="chip" href="https://drive.google.com/drive/folders/1o92MQG1BVjvP9nvXvJq4MS-CRxLLOP9l" target="_blank" rel="noopener" data-k="c-slate">Slate 2026-2027 (PDF)</a>
     </div>
   </div>
 </section>
@@ -290,13 +296,12 @@ footer i{color:#C9CED4}
 
 <script>
 {
-const SLATE = 'https://drive.google.com/drive/folders/1o92MQG1BVjvP9nvXvJq4MS-CRxLLOP9l';
 
 const T = {
   es: {'nav1':'Proyectos','nav2':'Trayectoria','nav3':'Equipo','nav4':'Contacto',
     'h-eye':'Productora de cine · Asunción, Paraguay · desde 2014','h-t':'Paraguay <span>al mundo.</span>',
     'h-lead':'Desarrollamos, financiamos y vendemos cine paraguayo para el mundo, con foco en el género y en la coproducción con Brasil, el Cono Sur y España.',
-    'h-slate':'Ver el slate 2026-2027 (PDF)','h-proj':'Nuestros proyectos','h-cap':'dirigida por Hugo Cardozo · estreno 2027',
+    'h-con':'Contacto','h-proj':'Nuestros proyectos','h-cap':'dirigida por Hugo Cardozo · estreno 2027',
     'n-k':'Novedades','n-t':'Lo último del slate',
     'p-k':'Slate 2026 · 2027','p-t':'Cinco películas desde Paraguay, abiertas a coproducción.',
     'p-note':'Afiches de Ali, Ultramar y Best Seller con imágenes conceptuales generadas con asistencia de IA.',
@@ -308,13 +313,13 @@ const T = {
     's-p3':'Gestionamos cada película como una empresa en sí misma.',
     'y-k':'Por qué Paraguay','y-t':'Un lugar competitivo para filmar y coproducir.',
     'y-src':'Fuentes: INAP (PROA PY), Moody\'s, S&amp;P Global Ratings. Diciembre de 2026.',
-    'c-k':'Contacto','c-t':'Hablemos de coproducción, ventas y festivales.','c-ig':'En Instagram:','c-slate':'Slate 2026-2027 (PDF)',
+    'c-k':'Contacto','c-t':'Hablemos de coproducción, ventas y festivales.','c-ig':'En Instagram:','c-sl-t':'Slate 2026-2027','c-sl-d':'Las cinco películas en una página, para guardar o reenviar.','c-sl-b':'Descargar el slate (PDF)',
     'sh-k':'Cortometrajes','sh-t':'Nuevas voces.','sh-i':'Cortometrajes realizados con Gaviota Films, uno de los equipos audiovisuales jóvenes más talentosos del Paraguay.',
     seek:'Buscamos', trailer:'Ver tráiler', dir:'Dir.', watch:'Ver el corto', cast:'Elenco'},
   en: {'nav1':'Projects','nav2':'Track record','nav3':'Team','nav4':'Contact',
     'h-eye':'Film production company · Asunción, Paraguay · since 2014','h-t':'Paraguay <span>to the world.</span>',
     'h-lead':'We develop, finance and sell Paraguayan cinema for the world, with a focus on genre and on coproduction with Brazil, the Southern Cone and Spain.',
-    'h-slate':'View the 2026-2027 slate (PDF)','h-proj':'Our projects','h-cap':'directed by Hugo Cardozo · release 2027',
+    'h-con':'Contact','h-proj':'Our projects','h-cap':'directed by Hugo Cardozo · release 2027',
     'n-k':'Latest','n-t':'News from the slate',
     'p-k':'Slate 2026 · 2027','p-t':'Five films from Paraguay, open to coproduction.',
     'p-note':'Posters for Ali, Ultramar and Best Seller use concept images created with AI assistance.',
@@ -326,13 +331,13 @@ const T = {
     's-p3':'We run every film as a business of its own.',
     'y-k':'Why Paraguay','y-t':'A competitive place to shoot and coproduce.',
     'y-src':'Sources: INAP (PROA PY), Moody\'s, S&amp;P Global Ratings. December 2026.',
-    'c-k':'Contact','c-t':'Let’s talk coproduction, sales and festivals.','c-ig':'On Instagram:','c-slate':'2026-2027 slate (PDF)',
+    'c-k':'Contact','c-t':'Let’s talk coproduction, sales and festivals.','c-ig':'On Instagram:','c-sl-t':'Slate 2026-2027','c-sl-d':'All five films on one page, to keep or forward.','c-sl-b':'Download the slate (PDF)',
     'sh-k':'Short films','sh-t':'New voices.','sh-i':'Short films made with Gaviota Films, one of Paraguay’s most talented young audiovisual teams.',
     seek:'We are looking for', trailer:'Watch trailer', dir:'Dir.', watch:'Watch the short', cast:'Cast'},
   pt: {'nav1':'Projetos','nav2':'Trajetória','nav3':'Equipe','nav4':'Contato',
     'h-eye':'Produtora de cinema · Assunção, Paraguai · desde 2014','h-t':'Do Paraguai <span>para o mundo.</span>',
     'h-lead':'Desenvolvemos, financiamos e vendemos cinema paraguaio para o mundo, com foco no gênero e na coprodução com o Brasil, o Cone Sul e a Espanha.',
-    'h-slate':'Ver o slate 2026-2027 (PDF)','h-proj':'Nossos projetos','h-cap':'dirigido por Hugo Cardozo · lançamento em 2027',
+    'h-con':'Contato','h-proj':'Nossos projetos','h-cap':'dirigido por Hugo Cardozo · lançamento em 2027',
     'n-k':'Novidades','n-t':'O mais recente do slate',
     'p-k':'Slate 2026 · 2027','p-t':'Cinco filmes do Paraguai, abertos à coprodução.',
     'p-note':'Cartazes de Ali, Ultramar e Best Seller com imagens conceituais criadas com assistência de IA.',
@@ -344,7 +349,7 @@ const T = {
     's-p3':'Administramos cada filme como uma empresa em si.',
     'y-k':'Por que o Paraguai','y-t':'Um lugar competitivo para filmar e coproduzir.',
     'y-src':'Fontes: INAP (PROA PY), Moody\'s, S&amp;P Global Ratings. Dezembro de 2026.',
-    'c-k':'Contato','c-t':'Vamos conversar sobre coprodução, vendas e festivais.','c-ig':'No Instagram:','c-slate':'Slate 2026-2027 (PDF)',
+    'c-k':'Contato','c-t':'Vamos conversar sobre coprodução, vendas e festivais.','c-ig':'No Instagram:','c-sl-t':'Slate 2026-2027','c-sl-d':'Os cinco filmes em uma página, para guardar ou encaminhar.','c-sl-b':'Baixar o slate (PDF)',
     'sh-k':'Curtas-metragens','sh-t':'Novas vozes.','sh-i':'Curtas-metragens realizados com a Gaviota Films, uma das equipes audiovisuais jovens mais talentosas do Paraguai.',
     seek:'Buscamos', trailer:'Ver trailer', dir:'Dir.', watch:'Assistir ao curta', cast:'Elenco'}
 };
@@ -570,6 +575,7 @@ function render(l){
       <div class="links"><a class="chip wa" href="https://wa.me/${p.wa}" target="_blank" rel="noopener">${WA}WhatsApp</a><a class="chip" href="https://www.instagram.com/${p.ig}/" target="_blank" rel="noopener">@${p.ig}</a></div>
     </div>`).join('');
 
+  $('slatelink').href = {es:'slate.pdf', en:'slate-en.pdf', pt:'slate-pt.pdf'}[l];
   try { localStorage.setItem('ua-lang', l); } catch (e) {}
 }
 
