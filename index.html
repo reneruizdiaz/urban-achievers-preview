@@ -379,7 +379,7 @@ const PROJECTS = [
    f:{es:'Dirección Hugo Cardozo. Coproducción Urban Achievers (Paraguay) y Murdoc (Uruguay), con FONDEC, INAP e Ibermedia. Rodada en 2026, estreno en 2027.',
       en:'Directed by Hugo Cardozo. A coproduction of Urban Achievers (Paraguay) and Murdoc (Uruguay), with FONDEC, INAP and Ibermedia. Shot in 2026, release in 2027.',
       pt:'Direção de Hugo Cardozo. Coprodução Urban Achievers (Paraguai) e Murdoc (Uruguai), com FONDEC, INAP e Ibermedia. Filmado em 2026, lançamento em 2027.'},
-   b:['FONDEC · INAP','Ibermedia'],
+   b:[{es:'FONDEC · INAP Desarrollo',en:'FONDEC · INAP Development',pt:'FONDEC · INAP Desenvolvimento'},{es:'INAP Producción',en:'INAP Production',pt:'INAP Produção'},'Ibermedia'],
    k:null},
   {img:'ali', t:'Ali, Una Venganza',
    g:{es:'Thriller histórico',en:'Historical thriller',pt:'Thriller histórico'},
@@ -530,7 +530,7 @@ function render(l){
         <p class="meta">${p.g[l]} · <span>${p.s[l]}</span></p>
         <p class="log">${p.log[l]}</p>
         <p class="facts">${p.f[l]}</p>
-        <div class="badges">${p.b.map(b => `<span class="badge">${b}</span>`).join('')}</div>
+        <div class="badges">${p.b.map(b => `<span class="badge">${pick(b, l)}</span>`).join('')}</div>
       </div>
       ${p.k ? `<div class="seek"><h4>${t.seek}</h4><ul>${p.k[l].map((k, j) => `<li${j === 0 ? ' class="top"' : ''}>${k}</li>`).join('')}</ul></div>` : ''}
     </article>`).join('');
