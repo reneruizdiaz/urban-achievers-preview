@@ -41,25 +41,35 @@ a{color:inherit}
 
 <style>
 header{position:sticky;top:0;z-index:20;background:#0A0B0Df2;border-bottom:1px solid var(--hair)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.mark{font:800 18px Montserrat,sans-serif;text-decoration:none;color:#fff;white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;grid-template-areas:"left mark right lang";align-items:center;gap:20px;min-height:72px}
+.mark{grid-area:mark;font:800 20px Montserrat,sans-serif;text-decoration:none;color:#fff;white-space:nowrap;letter-spacing:.02em;padding:0 12px}
 .mark b{color:var(--lblue);font-weight:800}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{font:500 14px Montserrat,sans-serif;color:var(--soft);text-decoration:none}
-nav a:hover{color:#fff}
-.lang{display:flex;gap:2px;border:1px solid #ffffff30;border-radius:4px;padding:2px}
+.nl{grid-area:left;display:flex;justify-content:flex-end;gap:34px}
+.nr{grid-area:right;display:flex;justify-content:flex-start;gap:34px}
+.bar nav a{font:600 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:10px 4px;white-space:nowrap}
+.bar nav a:hover{color:#fff}
+.lang{grid-area:lang;display:flex;gap:2px;border:1px solid #ffffff30;border-radius:4px;padding:2px}
 .lang button{background:none;border:0;color:#C9CED4;font:600 13px Montserrat,sans-serif;min-width:40px;min-height:36px;border-radius:3px;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#0A0B0D}
-@media(max-width:860px){nav{display:none}}
+@media(max-width:980px){
+  .bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"mark lang" "left left" "right right";row-gap:0;padding-top:8px;padding-bottom:4px}
+  .mark{padding:0;font-size:18px}
+  .nl,.nr{justify-content:space-between;gap:8px}
+  .bar nav a{font-size:11px;letter-spacing:.1em;padding:8px 0}
+  html{scroll-padding-top:150px}
+}
 </style>
 <header>
   <div class="wrap bar">
-    <a class="mark" href="#top"><b>URBAN</b> ACHIEVERS</a>
-    <nav aria-label="Secciones">
+    <nav class="nl" aria-label="Secciones">
+      <a href="#historia" data-k="nav-h">Historia</a>
       <a href="#proyectos" data-k="nav1">Proyectos</a>
       <a href="#trayectoria" data-k="nav2">Trayectoria</a>
+    </nav>
+    <a class="mark" href="#top"><b>URBAN</b> ACHIEVERS</a>
+    <nav class="nr" aria-label="Más secciones">
+      <a href="#cortometrajes" data-k="nav-c">Cortos</a>
       <a href="#equipo" data-k="nav3">Equipo</a>
-      <a href="#paraguay">Paraguay</a>
       <a href="#contacto" data-k="nav4">Contacto</a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma">
@@ -299,7 +309,7 @@ footer i{color:#C9CED4}
 {
 
 const T = {
-  es: {'nav1':'Proyectos','nav2':'Trayectoria','nav3':'Equipo','nav4':'Contacto',
+  es: {'nav-h':'Historia','nav-c':'Cortos','nav1':'Proyectos','nav2':'Trayectoria','nav3':'Equipo','nav4':'Contacto',
     'h-eye':'Productora de cine · Asunción, Paraguay · desde 2014','h-t':'Paraguay <span>al mundo.</span>',
     'h-lead':'Desarrollamos, financiamos y vendemos cine paraguayo para el mundo, con foco en el género y en la coproducción con Brasil, el Cono Sur y España.',
     'h-con':'Contacto','h-proj':'Nuestros proyectos','h-cap':'dirigida por Hugo Cardozo · estreno 2027',
@@ -317,7 +327,7 @@ const T = {
     'c-k':'Contacto','c-t':'Hablemos de coproducción, ventas y festivales.','c-ig':'En Instagram:','c-sl-t':'Slate 2026-2027','c-sl-d':'Las cinco películas en una página, para guardar o reenviar.','c-sl-b':'Descargar el slate (PDF)',
     'sh-k':'Cortometrajes','sh-t':'Nuevas voces.','sh-i':'Cortometrajes realizados con Gaviota Films, uno de los equipos audiovisuales jóvenes más talentosos del Paraguay.',
     seek:'Buscamos', trailer:'Ver tráiler', dir:'Dir.', watch:'Ver el corto', cast:'Elenco'},
-  en: {'nav1':'Projects','nav2':'Track record','nav3':'Team','nav4':'Contact',
+  en: {'nav-h':'Our story','nav-c':'Shorts','nav1':'Projects','nav2':'Track record','nav3':'Team','nav4':'Contact',
     'h-eye':'Film production company · Asunción, Paraguay · since 2014','h-t':'Paraguay <span>to the world.</span>',
     'h-lead':'We develop, finance and sell Paraguayan cinema for the world, with a focus on genre and on coproduction with Brazil, the Southern Cone and Spain.',
     'h-con':'Contact','h-proj':'Our projects','h-cap':'directed by Hugo Cardozo · release 2027',
@@ -335,7 +345,7 @@ const T = {
     'c-k':'Contact','c-t':'Let’s talk coproduction, sales and festivals.','c-ig':'On Instagram:','c-sl-t':'Slate 2026-2027','c-sl-d':'All five films on one page, to keep or forward.','c-sl-b':'Download the slate (PDF)',
     'sh-k':'Short films','sh-t':'New voices.','sh-i':'Short films made with Gaviota Films, one of Paraguay’s most talented young audiovisual teams.',
     seek:'We are looking for', trailer:'Watch trailer', dir:'Dir.', watch:'Watch the short', cast:'Cast'},
-  pt: {'nav1':'Projetos','nav2':'Trajetória','nav3':'Equipe','nav4':'Contato',
+  pt: {'nav-h':'História','nav-c':'Curtas','nav1':'Projetos','nav2':'Trajetória','nav3':'Equipe','nav4':'Contato',
     'h-eye':'Produtora de cinema · Assunção, Paraguai · desde 2014','h-t':'Do Paraguai <span>para o mundo.</span>',
     'h-lead':'Desenvolvemos, financiamos e vendemos cinema paraguaio para o mundo, com foco no gênero e na coprodução com o Brasil, o Cone Sul e a Espanha.',
     'h-con':'Contato','h-proj':'Nossos projetos','h-cap':'dirigido por Hugo Cardozo · lançamento em 2027',
